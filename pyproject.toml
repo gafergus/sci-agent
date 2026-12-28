@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sci-agent"
+version = "0.1.0"
+description = "Scientific AI Engineering Control Plane (CLI + MCP): riffs on problems, builds aligned contracts & plans, and orchestrates agent-harness-kit, sci-evals, and agent-forge."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Glen Ferguson", email = "glen@ferguson76.com" }]
+dependencies = [
+  "pyyaml>=6.0",
+  "agent-harness-kit",
+  "sci-evals",
+  "agent-forge",
+]
+
+[project.urls]
+Homepage = "https://github.com/gafergus/sci-agent"
+Repository = "https://github.com/gafergus/sci-agent"
+
+[tool.uv.sources]
+agent-harness-kit = { git = "https://github.com/gafergus/agent-harness-kit.git" }
+sci-evals = { git = "https://github.com/gafergus/sci-evals.git" }
+agent-forge = { git = "https://github.com/gafergus/agent-forge.git" }
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+sci-agent = "sci_agent.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sci_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

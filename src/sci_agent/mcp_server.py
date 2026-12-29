@@ -125,6 +125,9 @@ def serve_stdio() -> None:
         if not line:
             continue
         req = json.loads(line)
+        # JSON-RPC 2.0 notifications (e.g. notifications/initialized) have no id and must not receive a response
+        if "id" not in req:
+            continue
         resp = handle_rpc(req)
         sys.stdout.write(json.dumps(resp) + "\n")
         sys.stdout.flush()

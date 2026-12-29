@@ -52,7 +52,7 @@ This installs and safely merges:
 
 Adding `sci-agent` as an MCP server exposes `sci_riff_and_plan`, `sci_approve_alignment`, `sci_execute_aligned_plan`, and `sci_get_working_context` natively inside every session.
 
-#### Google Antigravity (`~/.gemini/antigravity/mcp_config.json`)
+#### Google Antigravity (`~/.gemini/config/mcp_config.json`)
 ```json
 {
   "mcpServers": {
@@ -63,6 +63,7 @@ Adding `sci-agent` as an MCP server exposes `sci_riff_and_plan`, `sci_approve_al
   }
 }
 ```
+*(In the Antigravity UI, verify it is connected under **Additional Options (...) > MCP Servers**.)*
 
 #### Claude Code (`~/.claude.json` or via CLI)
 ```bash
